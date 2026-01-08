@@ -1,0 +1,118 @@
+# config.yaml
+# Configuration file for 2-stage GAT-based floor inference system
+
+# General settings
+project_name: "floor_estimation_gat"
+log_dir: "./logs"
+output_dir: "./outputs"
+device: "cuda"  # or "cpu"
+random_seed: 42
+
+# Data settings
+data:
+  source: "simulated"  # "real" or "simulated"
+  window_size: 5.0  # seconds
+  step_size: 1.0  # sliding window step
+  frame_rate: 30  # frames per second
+
+# Graph settings
+graph:
+  max_nodes: 10
+  allow_dynamic_graph: true
+  floor_threshold: 0.6  # threshold for participation inference
+  split_threshold: 0.3  # threshold for floor split
+  focus_node_enabled: true
+  use_common_focus_point: true
+
+# Speaker node features
+features:
+  include_gaze: true
+  include_head: true
+  include_body: true
+  include_speech_state: true
+  normalize_features: true
+
+# GAT Stage 1
+stage1:
+  hidden_dim: 64
+  heads: 4
+  dropout: 0.2
+  residual: true
+
+# GAT Stage 2
+stage2:
+  hidden_dim: 64
+  heads: 4
+  dropout: 0.2
+  residual: true
+
+# Training (if any future semi-supervised extension)
+training:
+  epochs: 100
+  learning_rate: 0.001
+  weight_decay: 0.0005
+  batch_size: 1
+
+# Logging
+logging:
+  enable_console: true
+  enable_file: true
+  level: "INFO"
+
+# Visualization
+visualization:
+  enable_plot: true
+  show_edges: true
+  save_figures: true
+  color_by_floor: true
+
+# Evaluation
+evaluation:
+  metrics: ["accuracy", "f1_score"]
+  k_fold: 5
+  stratified: true
+
+# Additional settings
+additional:
+  use_pretrained: false  # Use pretrained models if available
+  pretrained_model_path: "./pretrained/model.pth"
+  save_model: true
+  model_save_path: "./models/floor_estimation_model.pth"
+  debug_mode: false  # Enable debug mode for detailed logging
+
+lsl:
+  streams:
+    - name: "PassiveFloorStream01"
+  
+    - name:  "PassiveFloorStream02"
+
+    - name:  "PassiveFloorStream03"
+
+    - name:  "PassiveFloorStream04"
+    
+  channels:
+    - "head_direction_x"
+    - "head_direction_y"
+    - "head_direction_z"
+    - "body_direction_x"
+    - "body_direction_y"
+    - "body_direction_z"
+    - "speech_state"
+  
+  time_window: 1
+  total_time: 60
+
+
+# End of config.yaml
+# This configuration file is designed to be easily modified for different experiments.
+# Ensure to adjust paths and parameters according to your environment and requirements.
+# Comments are provided for clarity on each section's purpose.
+# Note: This configuration is intended for use with a GAT-based floor estimation system.
+# It can be extended or modified as needed for specific use cases or datasets.
+# Ensure to validate the configuration before running the system.
+# This file is part of the floor estimation project and should be placed in the configs directory.
+# The structure and parameters are designed to facilitate easy adjustments for different datasets and model configurations.
+
+#test path $env:PYTHONPATH = "c:\Users\xxxxx\Desktop\passiveFloorv3;" + $env:PYTHONPATH
+#test path $env:PYTHONPATH = "C:\Users\milab.kogakuin\passiveFloorv3_re" + $env:PYTHONPATH
+#python utils/analyze_viz_sim.py test/viz_sim.npz --outdir analysis_output --topk 6
